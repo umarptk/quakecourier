@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>QuakeCourier · Earthquake Information Dissemination System</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<script defer src="model.js"></script>
+<script defer src="terrain.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#075e53"/><path d="M5 22H11L15 15L19 32L24 9L28 25L31 20H37" fill="none" stroke="#aaffd3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>QuakeCourier</div>
+  <nav id="pages" aria-label="Menu"></nav>
+  <div class="head-end"><span id="offline"></span><div class="toggle"><button id="en" lang="en">EN</button><button id="id" lang="id">ID</button></div></div>
+</div></header>
+<main class="wrap">
+  <div class="title"><div><h1 id="heading"></h1><p id="lead"></p></div><div id="actions"></div></div>
+  <div id="receiver">
+    <div id="alert" role="status"></div>
+    <div class="workspace">
+      <section class="panel queue">
+        <div class="bar"><h2 id="eventsTitle"></h2><span class="count" id="count"></span></div>
+        <div id="events"></div>
+      </section>
+      <section class="panel cartography">
+        <div id="atlas">
+          <canvas id="map" width="1700" height="840" role="img"></canvas>
+          <span class="mapLabel" id="mapLabel"></span>
+          <div class="mapTools"><button id="plus">+</button><button id="minus">−</button><button id="home"></button></div>
+        </div>
+        <div id="summary"></div>
+      </section>
+      <section class="panel delivery"><div class="bar"><h2 id="sendTitle"></h2></div><div id="delivery"></div></section>
+      <section class="panel bulletin"><div class="bar"><h2 id="bulletinTitle"></h2><span class="code" id="eventCode"></span></div>
+        <p id="caption"></p><div class="row" id="extra"></div>
+      </section>
+    </div>
+    <section class="panel timeline"><div class="bar"><h2 id="logTitle"></h2></div><ol id="activity"></ol></section>
+  </div>
+  <div id="qc" hidden></div>
+  <article id="story" hidden></article>
+  <footer><span>QuakeCourier</span><span id="foot"></span></footer>
+</main>
+<noscript>This offline simulation needs JavaScript. Simulasi lokal ini membutuhkan JavaScript.</noscript>
+</body>
+</html>
